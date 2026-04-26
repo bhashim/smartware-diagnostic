@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Product Clarity™ Self-Diagnostic — Smartware Advisors</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #1F3864;
+    --blue:   #2E75B6;
+    --lblue:  #D6E4F7;
+    --pale:   #EEF4FB;
+    --text:   #1A1A1A;
+    --muted:  #595959;
+    --border: #D0D0D0;
+    --bg:     #FFFFFF;
+    --bg2:    #F5F7FA;
+    --bg3:    #EAEEF5;
+    --amber:  #92690A;
+    --lambr:  #FFF8DC;
+    --red:    #A32D2D;
+    --lred:   #FCEBEB;
+    --green:  #1A5C3A;
+    --lgreen: #D6EAD8;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg2);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  #root {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  /* ── Typography ─────────────────────────── */
+  h1 { font-size: 22px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+  h2 { font-size: 17px; font-weight: 600; color: var(--navy); }
+  p  { line-height: 1.7; }
+
+  /* ── Accent bar ─────────────────────────── */
+  .accent-bar {
+    border-left: 3px solid var(--blue);
+    padding-left: 14px;
+    margin-bottom: 2rem;
+  }
+  .accent-bar .eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  /* ── Progress bar ───────────────────────── */
+  .progress-wrap { margin-bottom: 1.75rem; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .progress-track { height: 3px; background: var(--bg3); border-radius: 2px; }
+  .progress-fill  { height: 100%; background: var(--navy); border-radius: 2px; transition: width .35s ease; }
+
+  /* ── Cards ──────────────────────────────── */
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .card-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  /* ── Option cards ───────────────────────── */
+  .opt {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.55;
+    transition: border-color .15s, background .15s;
+  }
+  .opt:hover { border-color: #9BB8D4; background: var(--pale); }
+  .opt.selected {
+    border: 2px solid var(--blue);
+    background: var(--lblue);
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  /* ── Buttons ────────────────────────────── */
+  .btn-primary {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 24px;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .15s, transform .1s;
+    text-align: center;
+  }
+  .btn-primary:hover  { opacity: .88; }
+  .btn-primary:active { transform: scale(.98); }
+  .btn-primary:disabled { background: var(--bg3); color: var(--muted); cursor: default; }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 10px 18px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-secondary:hover { background: var(--bg3); }
+
+  .btn-row { display: flex; gap: 10px; }
+  .btn-row .btn-secondary { flex-shrink: 0; }
+  .btn-row .btn-primary   { flex: 1; }
+
+  /* ── Stat row ───────────────────────────── */
+  .stat-row { display: flex; gap: 12px; margin-bottom: 2rem; }
+  .stat { flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; text-align: center; }
+  .stat-n { font-size: 22px; font-weight: 600; color: var(--navy); }
+  .stat-l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ── Form inputs ────────────────────────── */
+  .field { margin-bottom: 1rem; }
+  .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+  .field input, .field select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color .15s;
+    -webkit-appearance: none;
+  }
+  .field input:focus, .field select:focus { border-color: var(--blue); }
+
+  /* ── Loading dots ───────────────────────── */
+  @keyframes pulse { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
+  .dot { display: inline-block; font-size: 28px; animation: pulse 1.4s ease-in-out infinite; }
+  .dot:nth-child(2) { animation-delay: .45s; }
+  .dot:nth-child(3) { animation-delay: .9s; }
+
+  /* ── Results ─────────────────────────────── */
+  .result-hero {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .pattern-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pattern-name { font-size: 21px; font-weight: 600; color: var(--navy); }
+  .sev-badge { padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; margin-top: 4px; }
+  .sev-early  { background: #FFF8DC; color: #7B5E00; }
+  .sev-active { background: #FAECE7; color: #712B13; }
+  .sev-crit   { background: #FCEBEB; color: #A32D2D; }
+
+  .headline {
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  .truth-card {
+    background: #FAECE7;
+    border-left: 3px solid #993C1D;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .cta-block {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .cta-block h2 { color: #fff; margin-bottom: 6px; }
+  .cta-block p  { color: #c8d8ed; font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+  .cta-block a {
+    display: inline-block;
+    background: #fff;
+    color: var(--navy);
+    padding: 10px 28px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .cta-block a:hover { opacity: .9; }
+
+  .urgency-note { font-size: 12px; color: var(--muted); font-style: italic; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 12px; }
+
+  .reset-btn { background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer; display: block; margin: 0 auto; }
+  .reset-btn:hover { color: var(--text); }
+
+  .err-box { background: var(--lred); color: var(--red); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+<script type="text/babel">
+const { useState } = React;
+
+const QS = [
+  { id:"confidence", text:"How would you describe your team's confidence right now?",
+    opts:[
+      {v:"high",    l:"High — we're shipping and consistently hitting our targets"},
+      {v:"growing", l:"Growing — momentum is building, but it hasn't fully arrived"},
+      {v:"dropping",l:"Quietly dropping — we're shipping, but fewer people feel certain about direction"},
+      {v:"unspoken",l:"It's not discussed — confidence isn't something we address openly"},
+    ]},
+  { id:"milestones", text:"When your last milestone slipped, what was the primary explanation?",
+    opts:[
+      {v:"rarely",   l:"We rarely miss — this isn't a pattern for us"},
+      {v:"external", l:"External factors — dependencies, market timing, or partner delays"},
+      {v:"complex",  l:"We underestimated the complexity of what we were building"},
+      {v:"unclear",  l:"The goal wasn't actually clear enough to hit with confidence"},
+    ]},
+  { id:"alignment", text:"How aligned is your leadership team on what success looks like for your next release?",
+    opts:[
+      {v:"full",    l:"Completely aligned — we have a shared, written definition of success"},
+      {v:"mostly",  l:"Mostly aligned — a few open questions, but generally on the same page"},
+      {v:"surface", l:"We think we're aligned, but planning meetings suggest otherwise"},
+      {v:"debate",  l:"Actively debating — there is no settled answer yet"},
+    ]},
+  { id:"roadmap", text:"What happened in your last roadmap review?",
+    opts:[
+      {v:"clear",      l:"Clear decisions made — we left knowing exactly what comes next"},
+      {v:"productive", l:"Productive discussion, mostly aligned, minor items still open"},
+      {v:"debate",     l:"More debate than decisions — we revisited things we thought were settled"},
+      {v:"avoid",      l:"We avoid them — they tend to generate more questions than answers"},
+    ]},
+  { id:"problem_fit", text:"How confident are you that your current build solves the right problem for the right customer?",
+    opts:[
+      {v:"validated", l:"Very confident — we have validated evidence supporting this"},
+      {v:"mostly",    l:"Mostly confident — some signals, but a few open assumptions remain"},
+      {v:"uncertain", l:"Somewhat uncertain — we're making educated bets, not validated calls"},
+      {v:"learning",  l:"Not sure — we're building to discover what the right problem actually is"},
+    ]},
+  { id:"decisions", text:"How would you describe the pace and quality of decisions in your product team?",
+    opts:[
+      {v:"fast_clear", l:"Fast and clear — decisions happen at the right level with the right information"},
+      {v:"steady",     l:"Steady — decisions happen, though some take longer than they should"},
+      {v:"slow",       l:"Slow — things get stuck waiting for alignment or approval"},
+      {v:"fast_rev",   l:"Fast but frequently reversed — we move quickly but often change course"},
+    ]},
+  { id:"assumptions", text:"When was the last time a key product assumption was explicitly tested and documented?",
+    opts:[
+      {v:"recently",  l:"Recently — we do this regularly as part of our development process"},
+      {v:"quarter",   l:"Last quarter — we've done it, but it's not a consistent practice"},
+      {v:"informal",  l:"We don't track this formally — it happens informally if at all"},
+      {v:"never",     l:"I'm not sure we've done this with any real rigor"},
+    ]},
+  { id:"investors", text:"How would you characterize what your board or investors believe about your execution right now?",
+    opts:[
+      {v:"aligned",   l:"They're confident — and so are we, for the same reasons"},
+      {v:"gap",       l:"They're confident — but we're more uncertain internally than we let on"},
+      {v:"concern",   l:"There is growing concern being raised in board conversations"},
+      {v:"narrative", l:"We're actively managing the narrative around execution"},
+    ]},
+];
+
+const STAGES = ["Pre-seed","Seed","Series A","Series B","Series B+","Corporate / Innovation"];
+
+const SYSTEM = `You are the Product Clarity™ diagnostic engine for Smartware Advisors, built by Waqar B. Hashim — a veteran product executive with 30+ years of hands-on hardware/software product leadership.
+
+Analyze the founder's answers and return ONLY a valid JSON object — no markdown, no backticks, no preamble:
+
+{"pattern_name":"one of: Execution Drift | Strategy Fog | Milestone Mirage | Assumption Debt | Alignment Fracture | Compound Risk","severity":"one of: Early Warning | Active Risk | Critical","severity_rationale":"One sentence explaining this severity level","headline":"A sharp one-sentence diagnosis that feels like you have been watching their team for months","what_is_happening":"2-3 sentences describing the exact pattern, referencing their specific answers. Be direct and specific.","what_it_costs":"2-3 sentences on specific consequences — capital burn, team morale erosion, investor credibility, milestone risk.","the_uncomfortable_truth":"One sentence naming what they may be avoiding admitting. Honest, not hostile.","what_comes_next":"1-2 sentences framing what must happen — without prescribing the full solution.","urgency_signal":"One specific detail from their answers that makes this time-sensitive"}
+
+Patterns: Execution Drift = team busy, direction unclear, confidence eroding quietly. Strategy Fog = core decisions unresolved, no shared testable definition of success. Milestone Mirage = external narrative diverging from internal reality. Assumption Debt = key decisions on untested assumptions. Alignment Fracture = leadership holds different views not being surfaced. Compound Risk = multiple patterns simultaneously.
+
+Severity: Early Warning = present but not yet materially impacting milestones. Active Risk = producing execution problems. Critical = material risk to next milestone, funding, or team.
+
+Be specific. Reference what they told you. The founder should read this and think "how did they know that."`;
+
+async function getDiagnosis(profile, answers) {
+  const lines = QS.map(q => {
+    const opt = q.opts.find(o => o.v === answers[q.id]);
+    return `Q: ${q.text}\nA: ${opt?.l || answers[q.id]}`;
+  }).join("\n\n");
+
+  const userMsg = `Founder: ${profile.name} at ${profile.company} (${profile.stage})\n\n${lines}`;
+
+  const res = await fetch("/api/diagnose", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      system: SYSTEM,
+      messages: [{ role: "user", content: userMsg }]
+    })
+  });
+
+  const data = await res.json();
+  const txt = data.content?.find(b => b.type === "text")?.text || "";
+  return JSON.parse(txt.replace(/```json|```/g, "").trim());
+}
+
+const SEV_CLASS = {
+  "Early Warning": "sev-early",
+  "Active Risk":   "sev-active",
+  "Critical":      "sev-crit",
+};
+
+function App() {
+  const [screen, setScreen]     = useState("intro");
+  const [profile, setProfile]   = useState({ name:"", company:"", stage:"" });
+  const [answers, setAnswers]   = useState({});
+  const [qi, setQi]             = useState(0);
+  const [sel, setSel]           = useState(null);
+  const [diagnosis, setDiag]    = useState(null);
+  const [err, setErr]           = useState("");
+
+  const profileOk = profile.name && profile.company && profile.stage;
+
+  const handleNext = async () => {
+    if (!sel) return;
+    const na = { ...answers, [QS[qi].id]: sel };
+    setAnswers(na);
+    if (qi < QS.length - 1) {
+      setQi(qi + 1);
+      setSel(na[QS[qi + 1].id] || null);
+    } else {
+      setScreen("loading");
+      try {
+        const d = await getDiagnosis(profile, na);
+        setDiag(d);
+        setScreen("results");
+      } catch(e) {
+        setErr("Something went wrong generating your diagnosis. Please try again.");
+        setScreen("questions");
+        setQi(QS.length - 1);
+        setSel(na[QS[QS.length - 1].id] || null);
+      }
+    }
+  };
+
+  const handleBack = () => {
+    if (qi > 0) { setQi(qi - 1); setSel(answers[QS[qi - 1].id] || null); }
+    else setScreen("profile");
+  };
+
+  const reset = () => {
+    setScreen("intro"); setProfile({name:"",company:"",stage:""});
+    setAnswers({}); setQi(0); setSel(null); setDiag(null); setErr("");
+  };
+
+  // ── INTRO ─────────────────────────────────────────────────
+  if (screen === "intro") return (
+    <div>
+      <div className="accent-bar">
+        <p className="eyebrow">Smartware Advisors</p>
+        <h1>Product Clarity™ Self-Diagnostic</h1>
+      </div>
+      <p style={{marginBottom:"1rem",color:"#333"}}>
+        Most funded product teams don't fail because of a lack of effort. They fail because of a lack of clarity — and clarity problems compound quietly until they become expensive.
+      </p>
+      <p style={{marginBottom:"1.75rem",fontSize:14,color:"#555"}}>
+        Eight questions about how your team is operating right now. The result is a named diagnosis of the specific execution risk pattern you're in — and what it's likely costing you.
+      </p>
+      <div className="stat-row">
+        {[["8","questions"],["~3 min","to complete"],["1","precise diagnosis"]].map(([n,l]) => (
+          <div className="stat" key={l}>
+            <div className="stat-n">{n}</div>
+            <div className="stat-l">{l}</div>
+          </div>
+        ))}
+      </div>
+      <button className="btn-primary" onClick={() => setScreen("profile")}>
+        Begin diagnostic →
+      </button>
+      <p style={{fontSize:12,color:"#888",textAlign:"center",marginTop:10}}>
+        For funded founders, innovation leaders, and investors assessing product execution risk.
+      </p>
+    </div>
+  );
+
+  // ── PROFILE ───────────────────────────────────────────────
+  if (screen === "profile") return (
+    <div>
+      <div className="accent-bar">
+        <p className="eyebrow">Smartware Advisors</p>
+        <h1>Before we begin</h1>
+      </div>
+      <p style={{fontSize:13,color:"#666",marginBottom:"1.5rem"}}>
+        This helps the diagnostic tailor its analysis to your context. Your information is not stored or shared.
+      </p>
+      {[["Your name","name","text","e.g. Sarah Chen"],["Company","company","text","e.g. Acme Technologies"]].map(([label,key,type,ph]) => (
+        <div className="field" key={key}>
+          <label>{label}</label>
+          <input type={type} placeholder={ph} value={profile[key]}
+            onChange={e => setProfile(p => ({...p,[key]:e.target.value}))} />
+        </div>
+      ))}
+      <div className="field">
+        <label>Funding stage</label>
+        <select value={profile.stage} onChange={e => setProfile(p => ({...p,stage:e.target.value}))}>
+          <option value="">Select stage...</option>
+          {STAGES.map(s => <option key={s} value={s}>{s}</option>)}
+        </select>
+      </div>
+      <div className="btn-row" style={{marginTop:"1.5rem"}}>
+        <button className="btn-secondary" onClick={() => setScreen("intro")}>Back</button>
+        <button className="btn-primary" onClick={() => setScreen("questions")} disabled={!profileOk}>
+          Continue →
+        </button>
+      </div>
+    </div>
+  );
+
+  // ── QUESTIONS ─────────────────────────────────────────────
+  if (screen === "questions") {
+    const q   = QS[qi];
+    const pct = Math.round((qi / QS.length) * 100);
+    return (
+      <div>
+        <div className="progress-wrap">
+          <div className="progress-meta">
+            <span>Question {qi + 1} of {QS.length}</span>
+            <span>{pct}% complete</span>
+          </div>
+          <div className="progress-track">
+            <div className="progress-fill" style={{width:`${pct}%`}} />
+          </div>
+        </div>
+        {err && <div className="err-box">{err}</div>}
+        <p style={{fontSize:17,fontWeight:600,lineHeight:1.55,marginBottom:"1.5rem",color:"#1A1A1A"}}>{q.text}</p>
+        <div style={{marginBottom:"1.5rem"}}>
+          {q.opts.map(opt => (
+            <div key={opt.v}
+              className={`opt${sel === opt.v ? " selected" : ""}`}
+              onClick={() => setSel(opt.v)}>
+              {opt.l}
+            </div>
+          ))}
+        </div>
+        <div className="btn-row">
+          <button className="btn-secondary" onClick={handleBack}>Back</button>
+          <button className="btn-primary" onClick={handleNext} disabled={!sel}>
+            {qi < QS.length - 1 ? "Next →" : "Generate diagnosis →"}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ── LOADING ───────────────────────────────────────────────
+  if (screen === "loading") return (
+    <div style={{textAlign:"center",padding:"5rem 1rem"}}>
+      <div style={{marginBottom:"1.25rem",letterSpacing:8}}>
+        <span className="dot">·</span>
+        <span className="dot">·</span>
+        <span className="dot">·</span>
+      </div>
+      <p style={{color:"#555",marginBottom:6}}>Analyzing your responses</p>
+      <p style={{color:"#888",fontSize:13}}>Generating your Product Clarity™ diagnosis</p>
+    </div>
+  );
+
+  // ── RESULTS ───────────────────────────────────────────────
+  if (screen === "results" && diagnosis) {
+    const sevClass = SEV_CLASS[diagnosis.severity] || "sev-active";
+    return (
+      <div>
+        <div className="accent-bar">
+          <p className="eyebrow">Product Clarity™ Diagnosis</p>
+          <p style={{fontSize:13,color:"#666",marginTop:2}}>{profile.name} · {profile.company} · {profile.stage}</p>
+        </div>
+
+        <div className="result-hero">
+          <div className="pattern-row">
+            <div>
+              <p style={{fontSize:11,fontWeight:700,textTransform:"uppercase",letterSpacing:1,color:"#888",marginBottom:4}}>Pattern identified</p>
+              <p className="pattern-name">{diagnosis.pattern_name}</p>
+            </div>
+            <span className={`sev-badge ${sevClass}`}>{diagnosis.severity}</span>
+          </div>
+          <p className="headline">"{diagnosis.headline}"</p>
+        </div>
+
+        <div className="card">
+          <p className="card-label">What is happening</p>
+          <p style={{fontSize:14,lineHeight:1.75}}>{diagnosis.what_is_happening}</p>
+        </div>
+
+        <div className="card">
+          <p className="card-label">What it is costing you</p>
+          <p style={{fontSize:14,lineHeight:1.75}}>{diagnosis.what_it_costs}</p>
+        </div>
+
+        <div className="truth-card">
+          <p className="card-label" style={{color:"#7B3B3B"}}>The uncomfortable truth</p>
+          <p style={{fontSize:14,lineHeight:1.75}}>{diagnosis.the_uncomfortable_truth}</p>
+        </div>
+
+        <div className="card">
+          <p className="card-label">What needs to happen next</p>
+          <p style={{fontSize:14,lineHeight:1.75}}>{diagnosis.what_comes_next}</p>
+          <p className="urgency-note">Urgency signal: {diagnosis.urgency_signal}</p>
+        </div>
+
+        <div className="cta-block">
+          <h2>Take the next step</h2>
+          <p>
+            A Product Clarity™ Briefing is 30 minutes. You'll leave with written takeaways —
+            your top risks, what to validate next, and a recommended path forward.
+            No pitch. No obligation.
+          </p>
+          <a href="https://calendly.com/waqarhashim/free-evaluation" target="_blank" rel="noopener">
+            Book a Product Clarity™ Briefing →
+          </a>
+        </div>
+
+        <button className="reset-btn" onClick={reset}>Start over</button>
+      </div>
+    );
+  }
+
+  return null;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
