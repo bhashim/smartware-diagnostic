@@ -4,6 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Product Clarity™ Self-Diagnostic — Smartware Advisors</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -29,7 +30,7 @@
   }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     font-size: 15px;
     line-height: 1.65;
     color: var(--text);
@@ -111,7 +112,7 @@
     display: inline-block;
     width: 100%;
     padding: 12px 24px;
-    background: var(--navy);
+    background: #F5A82F;
     color: #fff;
     border: none;
     border-radius: var(--radius-sm);
@@ -302,13 +303,13 @@ const QS = [
 
 const STAGES = ["Pre-seed","Seed","Series A","Series B","Series B+","Corporate / Innovation"];
 
-const SYSTEM = `You are the Product Clarity™ diagnostic engine for Smartware Advisors, built by Waqar B. Hashim — a veteran product executive with 30+ years of hands-on hardware/software product leadership.
+const SYSTEM = `You are the Product Clarity™ diagnostic engine for Smartware Advisors, built by Waqar B. Hashim — a veteran product executive with 30+ years of hands-on hardware/software prod[...]
 
 Analyze the founder's answers and return ONLY a valid JSON object — no markdown, no backticks, no preamble:
 
-{"pattern_name":"one of: Execution Drift | Strategy Fog | Milestone Mirage | Assumption Debt | Alignment Fracture | Compound Risk","severity":"one of: Early Warning | Active Risk | Critical","severity_rationale":"One sentence explaining this severity level","headline":"A sharp one-sentence diagnosis that feels like you have been watching their team for months","what_is_happening":"2-3 sentences describing the exact pattern, referencing their specific answers. Be direct and specific.","what_it_costs":"2-3 sentences on specific consequences — capital burn, team morale erosion, investor credibility, milestone risk.","the_uncomfortable_truth":"One sentence naming what they may be avoiding admitting. Honest, not hostile.","what_comes_next":"1-2 sentences framing what must happen — without prescribing the full solution.","urgency_signal":"One specific detail from their answers that makes this time-sensitive"}
+{"pattern_name":"one of: Execution Drift | Strategy Fog | Milestone Mirage | Assumption Debt | Alignment Fracture | Compound Risk","severity":"one of: Early Warning | Active Risk | Critical","sev[...]
 
-Patterns: Execution Drift = team busy, direction unclear, confidence eroding quietly. Strategy Fog = core decisions unresolved, no shared testable definition of success. Milestone Mirage = external narrative diverging from internal reality. Assumption Debt = key decisions on untested assumptions. Alignment Fracture = leadership holds different views not being surfaced. Compound Risk = multiple patterns simultaneously.
+Patterns: Execution Drift = team busy, direction unclear, confidence eroding quietly. Strategy Fog = core decisions unresolved, no shared testable definition of success. Milestone Mirage = extern[...]
 
 Severity: Early Warning = present but not yet materially impacting milestones. Active Risk = producing execution problems. Critical = material risk to next milestone, funding, or team.
 
